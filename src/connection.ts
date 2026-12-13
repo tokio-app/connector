@@ -42,10 +42,10 @@ import type {
 } from "./events/index.js";
 import { HttpClient } from "./http/client.js";
 import {
-  WEBSOCKET_URL_SUFFIX,
   mergeHeaders,
   webSocketHeaders,
   webSocketParams,
+  webSocketUrlSuffix,
 } from "./http/params.js";
 import type { Logger, LogLevel } from "./logger.js";
 import {
@@ -807,7 +807,7 @@ export class TikTokLiveConnection extends TypedEmitter<WebcastEventMap> {
       if (value !== "") params.set(key, value);
     }
     const query = new URLSearchParams([...params]).toString();
-    return `${batch.pushServer}?${query}${WEBSOCKET_URL_SUFFIX}`;
+    return `${batch.pushServer}?${query}${webSocketUrlSuffix(this.#options.clientParams)}`;
   }
 
   #roomContext(signal: AbortSignal): RoomContext {

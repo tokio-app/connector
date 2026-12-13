@@ -5,13 +5,13 @@ import {
   DEFAULT_USER_AGENT,
   DEFAULT_WEBSOCKET_PARAMS,
   SESSION_COOKIE_NAMES,
-  WEBSOCKET_URL_SUFFIX,
   httpHeaders,
   httpParams,
   mergeHeaders,
   userAgentOf,
   webSocketHeaders,
   webSocketParams,
+  webSocketUrlSuffix,
 } from "./params.js";
 
 describe("defaults", () => {
@@ -29,8 +29,20 @@ describe("defaults", () => {
   it("use the web client's platform values", () => {
     expect(DEFAULT_HTTP_PARAMS.device_platform).toBe("web_pc");
     expect(DEFAULT_WEBSOCKET_PARAMS.device_platform).toBe("web");
-    expect(DEFAULT_WEBSOCKET_PARAMS.version_code).toBe("180800");
-    expect(WEBSOCKET_URL_SUFFIX).toBe("&version_code=270000");
+    expect(DEFAULT_WEBSOCKET_PARAMS.version_code).toBe("430900");
+    expect(webSocketUrlSuffix()).toBe("&version_code=430900");
+  });
+
+  it("repeat an overriding version_code in the WebSocket URL suffix", () => {
+    expect(webSocketUrlSuffix({ version_code: "500000" })).toBe(
+      "&version_code=500000",
+    );
+    expect(webSocketUrlSuffix({ version_code: "1&2" })).toBe(
+      "&version_code=1%262",
+    );
+    expect(webSocketUrlSuffix({ app_language: "fr" })).toBe(
+      "&version_code=430900",
+    );
   });
 
   it("are frozen", () => {
@@ -107,7 +119,7 @@ describe("webSocketParams", () => {
     expect(Number(params.last_rtt)).toBeGreaterThanOrEqual(100);
     expect(params["User-Agent"]).toBe("agent");
     expect(params.live_id).toBe("13");
-    expect(params.version_code).toBe("180800");
+    expect(params.version_code).toBe("430900");
   });
 });
 

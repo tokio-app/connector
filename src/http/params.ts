@@ -24,6 +24,11 @@ const BROWSER_VERSION = DEFAULT_USER_AGENT.slice(
   DEFAULT_USER_AGENT.indexOf("/") + 1,
 );
 
+// The WebSocket's version_code, TikTok's web client's. TikTok sends a Super
+// Fan's join banner only to a client claiming a current version: 2.4.0's
+// 180800 and 270000 get none.
+const VERSION_CODE = "430900";
+
 /** Query parameters of every HTTP request to TikTok, without `device_id`. */
 export const DEFAULT_HTTP_PARAMS: Readonly<Record<string, string>> =
   Object.freeze({
@@ -80,7 +85,7 @@ export const DEFAULT_HTTP_HEADERS: Readonly<Record<string, string>> =
  */
 export const DEFAULT_WEBSOCKET_PARAMS: Readonly<Record<string, string>> =
   Object.freeze({
-    version_code: "180800",
+    version_code: VERSION_CODE,
     aid: "1988",
     app_language: "en",
     app_name: "tiktok_web",
@@ -107,8 +112,17 @@ export const DEFAULT_WEBSOCKET_PARAMS: Readonly<Record<string, string>> =
     client_enter: "1",
   });
 
-/** Appended to the WebSocket URL after its query string, as TikTok's web client does. */
-export const WEBSOCKET_URL_SUFFIX = "&version_code=270000";
+/**
+ * Appended to the WebSocket URL after its query string, as TikTok's web
+ * client does: the version again, the overrides' when they set one, so
+ * `clientParams` can change both.
+ */
+export function webSocketUrlSuffix(
+  overrides: Readonly<Record<string, string>> = {},
+): string {
+  const version = overrides.version_code ?? VERSION_CODE;
+  return `&version_code=${encodeURIComponent(version)}`;
+}
 
 /**
  * Merges headers: `overrides` replace headers of `base` whatever their

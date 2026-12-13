@@ -673,8 +673,8 @@ describe("connect()", () => {
       "version_code",
     ]);
     const params = url.searchParams;
-    expect(params.getAll("version_code")).toEqual(["180800", "270000"]);
-    expect(url.search.endsWith("&version_code=270000")).toBe(true);
+    expect(params.getAll("version_code")).toEqual(["430900", "430900"]);
+    expect(url.search.endsWith("&version_code=430900")).toBe(true);
     expect(params.get("aid")).toBe("1989");
     expect(params.get("wrds_v")).toBe("8");
     expect(params.get("compress")).toBe("gzip");
@@ -694,13 +694,23 @@ describe("connect()", () => {
 
   it("applies the clientParams and headers options, and sends the session", async () => {
     const { connection } = create({
-      clientParams: { app_language: "fr", room_id: "1" },
+      clientParams: {
+        app_language: "fr",
+        room_id: "1",
+        version_code: "500000",
+      },
       headers: { "user-agent": "custom-agent", "X-Extra": "1" },
       session: { sessionId: "sid", ttTargetIdc: "alisg" },
     });
     await connection.connect();
     const { url, headers } = fake.last;
     expect(url.searchParams.get("app_language")).toBe("fr");
+    // Both version_codes, the suffix's too
+    expect(url.searchParams.getAll("version_code")).toEqual([
+      "500000",
+      "500000",
+    ]);
+    expect(url.search.endsWith("&version_code=500000")).toBe(true);
     // The connection's own parameters win over clientParams.
     expect(url.searchParams.get("room_id")).toBe(ROOM_ID);
     expect(url.searchParams.get("User-Agent")).toBe("custom-agent");
