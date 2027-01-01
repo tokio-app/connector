@@ -32,8 +32,8 @@ The `verify` skill says which checks a change needs. The scripts list their flag
 
 ## Agent models
 
-- **Planning:** Opus 5.5 at high effort. Be 90–95% confident in the plan before implementing or handing off; otherwise keep reading code or ask the user.
-- **Implementation subagents:** Opus 5.5 at xhigh effort. Use max for cross-cutting or protocol-critical work: the wire codec, the WebSocket session and the connection's state machine, dispatch, the public API, and anything licensing-sensitive.
+- **Planning:** Opus 5.6 at high effort. Be 90–95% confident in the plan before implementing or handing off; otherwise keep reading code or ask the user.
+- **Implementation subagents:** Opus 5.6 at xhigh effort. Use max for cross-cutting or protocol-critical work: the wire codec, the WebSocket session and the connection's state machine, dispatch, the public API, and anything licensing-sensitive.
 
 ## Layout
 
